@@ -2,8 +2,8 @@
     <div class="form-group">
         <label for="{{$name}}">{!! $label !!} {!! $required !!}</label>
 
-        <span class="btn btn-info btn-xs select-all" style="border-radius: 0">Select all</span>
-        <span class="btn btn-info btn-xs deselect-all" style="border-radius: 0">Deselect all</span>
+        <span class="btn btn-info btn-xs select-all" id="{{$id}}-select-all" style="border-radius: 0">Select all</span>
+        <span class="btn btn-info btn-xs deselect-all" id="{{$id}}-deselect-all" style="border-radius: 0">Deselect all</span>
 
         <select name="{{$name}}[]" id="{{$id}}" multiple class="form-control {{($errors->first($name) ? 'is-invalid' : '')}}" {{$disabled}}>
             @foreach($options as $optionValue => $optionLabel)
@@ -26,13 +26,13 @@
             $("#{{$id}}").select2();
 
             // select all elements
-            $(".select-all").click(function(){
+            $("#{{$id}}-select-all").click(function(){
                 $("#{{$id}} > option").prop("selected","selected");
                 $("#{{$id}}").trigger("change");
             });
 
             // de-select all elements
-            $(".deselect-all").click(function(){
+            $("#{{$id}}-deselect-all").click(function(){
                 $('#{{$id}}').val('').trigger('change');
             });
 

@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="{{ asset('lteadmin/css/adminlte.css') }}">
     <!-- color-palettes -->
     <link rel="stylesheet" href="{{ asset('lteadmin/css/color-palettes.css')}}">
-    <link rel="stylesheet" href="{{ asset('lteadmin/css/tail.datetime-default-blue.css')}}">
     <!-- Toaster -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 
@@ -72,10 +71,6 @@
 <script src="{{asset('lteadmin/vendor/bootstrap/js/bootstrap.bundle.js')}}"></script>
 <!-- AdminLTE App -->
 <script src="{{asset('lteadmin/js/adminlt.js')}}"></script>
-<script src="{{asset('lteadmin/js/tail.datetime-full.js')}}"></script>
-<script>
-    tail.DateTime("#datetime");
-</script>
 
 @include('BlueAdminLayouts::partials.includes.toastr')
 @stack('blueadmin_scripts')

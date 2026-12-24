@@ -2,11 +2,13 @@
 
 namespace Ndeblauw\BlueAdmin\View\Components\FormElements;
 
+use DateTime;
+
 class Datepicker extends Component
 {
     const TEMPLATE = 'datepicker';
-    public bool $onlyDate;
-    public bool $onlyTime;
+    public string $type;
+    public ?DateTime $date;
 
     public function __construct(
         string $name,
@@ -25,14 +27,11 @@ class Datepicker extends Component
             abort(404, "You can't asign both onlyDate and onlyTime together...");
         }
         parent::__construct($name, $label, $placeholder, $id, $comment, $required, $size, $value, $disabled);
-        $this->onlyDate = ($onlyDate) ? true : false;
-        $this->onlyTime = ($onlyTime) ? true : false;
 
-        $this->placeholder = $placeholder ?? ($onlyDate ? 'yyyy-mm-dd' : ($onlyTime ? 'hh:mm' : 'yyy-mm-dd hh:mm'));
+        $this->type = $onlyDate ? 'date' : ($onlyTime ? 'time' : 'datetime-local');
 
-        if ($onlyTime) {
-            $this->value = substr($this->value,0,5);
-        }
+        $value = old($name, $this->value);
+        $this->date = $value ? (date_create($value) ?: null) : null;
     }
 
 }
